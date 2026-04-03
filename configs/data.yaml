@@ -1,10 +1,13 @@
 paths:
-  raw_path: data/raw/dataset.csv
+  raw_path: data/raw/
   interim_path: data/interim/cleaned.parquet
   processed_path: data/processed/train_ready.parquet
+  files:
+    - spectra_class_O_train_tiny.pkl
+    - spectra_class_B_train_tiny.pkl
 
 schema:
-  target_column: target
+  target_column: main_class
   feature_columns:
     - feature_1
     - feature_2
