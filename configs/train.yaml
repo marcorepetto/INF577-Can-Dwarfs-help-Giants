@@ -1,6 +1,6 @@
 run:
-  experiment_name: exp_001
-  output_dir: experiments/exp_001
+  experiment_name: exp_002
+  output_dir: experiments/exp_002
   save_best_only: true
   save_last: true
 

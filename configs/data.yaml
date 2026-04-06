@@ -1,7 +1,7 @@
 paths:
   raw_path: data/raw/
   interim_path: data/interim/cleaned.parquet
-  processed_path: data/processed/train_ready.parquet
+  processed_path: data/processed/
   files:
     - spectra_class_O_train_tiny.pkl
     - spectra_class_B_train_tiny.pkl
@@ -32,15 +32,24 @@ imputation:
     strategy: most_frequent
     fill_value: null
 
+continuum_estimation:
+  method: savgol_filter
+  params: {
+    window_length: 111,
+    polyorder: 3
+  }
+
+derivative_estimation:
+  method: gradient
+  params: {}
+
 scaling:
-  method: standard
-  with_mean: true
-  with_std: true
-  apply_to:
-    - feature_1
-    - feature_2
-    - feature_3
-    - feature_4
+  method: max_abs_normalize
+  params: {}
+
+encoding:
+  method: y_to_categorical
+  params: {}
 
 validation:
   required_columns:
